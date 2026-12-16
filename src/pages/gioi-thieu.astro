@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import portrait from '../assets/chan-dung.png';
+import { profile, career, education, tools } from '../data/content';
+---
+<Base title="Giới thiệu" description={`Giới thiệu ${profile.name} (${profile.alias}): quá trình công tác, học vấn, chứng chỉ và công cụ.`}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Giới thiệu</p>
+        <h1>{profile.name}<span class="alias">{profile.alias}</span></h1>
+        <p class="role">{profile.title}</p>
+        <p class="lead">{profile.intro}</p>
+        <p class="lead">Ba mảng tôi đi sâu nhất: thiết kế – vận hành hệ thống L&D; phát triển lãnh đạo cấp cao và cấp trung; dẫn dắt chuyển đổi văn hóa và ứng dụng AI.</p>
+      </div>
+      <div class="portrait">
+        <Image src={portrait} alt={`Chân dung ${profile.name}`} width={240} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Kinh nghiệm</p><h2>Quá trình công tác</h2></div></div>
+      <ol class="timeline">
+        {career.map((c) => (
+          <li>
+            <div class="when">{c.period}</div>
+            <div class="what"><h3>{c.role}</h3><p class="org">{c.org}</p><p>{c.highlight}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap grid g2" style="gap:48px">
+      <div>
+        <p class="eyebrow">Học vấn & chứng chỉ</p>
+        <h2>Nền tảng chuyên môn</h2>
+        <ul class="list-check">{education.map((e) => <li><Icon name="check" size={18} />{e}</li>)}</ul>
+      </div>
+      <div>
+        <p class="eyebrow">Công cụ & nền tảng</p>
+        <h2>Công cụ thường dùng</h2>
+        <div class="chips">{tools.map((t) => <span>{t}</span>)}</div>
+      </div>
+    </div>
+  </section>
+</Base>

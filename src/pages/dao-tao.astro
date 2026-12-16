@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { topics, services } from '../data/content';
+---
+<Base title="Đào tạo" description="Các chủ đề đào tạo trực tiếp đứng lớp: lãnh đạo & quản lý, năng lực tổ chức, kinh doanh & công nghệ.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Đào tạo</p>
+      <h1>Chủ đề trực tiếp đứng lớp</h1>
+      <p class="lead">Các chủ đề tôi trực tiếp giảng dạy cho doanh nghiệp, học trực tiếp hoặc trực tuyến.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3">
+        {topics.map((t) => (
+          <article class="card topic">
+            <h3>{t.group}</h3>
+            <ul>{t.items.map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Ngoài đào tạo</p><h2>Dịch vụ tư vấn</h2></div></div>
+      <ul class="list-check">
+        {services.map((s) => <li><Icon name="check" size={18} /><span><b>{s.title}.</b> <span class="muted">{s.desc}</span></span></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

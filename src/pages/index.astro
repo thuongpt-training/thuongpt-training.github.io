@@ -1,16 +1,90 @@
 ---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Gallery from '../components/Gallery.astro';
+import portrait from '../assets/chan-dung.png';
+import { profile, stats, services, capabilities, projects } from '../data/content';
 ---
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">L&D – OD · Tư vấn & đào tạo doanh nghiệp</p>
+        <h1>{profile.name}<span class="alias">{profile.alias}</span></h1>
+        <p class="role">{profile.title}</p>
+        <p class="lead">{profile.tagline} {profile.intro}</p>
+        <div class="hero-actions">
+          <a class="btn" href={profile.linkedin} target="_blank" rel="noopener">Trao đổi bài toán của bạn <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost" href="/du-an/">Xem dự án đã làm</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <Image src={portrait} alt={`Chân dung ${profile.name}`} width={240} />
+      </div>
+    </div>
+  </section>
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <div class="wrap stats">
+    {stats.map((s) => (
+      <div class="stat"><b>{s.value}</b><span>{s.label}</span><small>{s.note}</small></div>
+    ))}
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Dịch vụ</p>
+          <h2>Dịch vụ dành cho doanh nghiệp</h2>
+        </div>
+      </div>
+      <div class="grid g3">
+        {services.map((s) => (
+          <article class="card">
+            <div class="ic"><Icon name={s.icon} /></div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Năng lực & kết quả</p>
+          <h2>Mỗi năng lực đều có kết quả cụ thể đi kèm</h2>
+        </div>
+      </div>
+      {capabilities.map((c) => (
+        <div class="cap"><h3>{c.area}</h3><p>{c.result}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <p class="eyebrow">Dự án tiêu biểu</p>
+          <h2>Một số dự án đã triển khai</h2>
+        </div>
+        <a class="link" href="/du-an/">Xem tất cả dự án <Icon name="arrow" size={18} /></a>
+      </div>
+      <div class="grid g3">
+        {projects.slice(0, 3).map((p) => (
+          <article class="card proj">
+            <span class="tag">{p.tag}</span>
+            <p class="org">{p.org}</p>
+            <h3>{p.title}</h3>
+            <ul>{p.results.map((r) => <li><Icon name="check" size={16} />{r}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <Gallery />
+</Base>

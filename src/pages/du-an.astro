@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { projects, consulting } from '../data/content';
+---
+<Base title="Dự án" description="Các dự án L&D, văn hóa, lãnh đạo, AI và tư vấn doanh nghiệp đã triển khai, kèm kết quả cụ thể.">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Dự án</p>
+      <h1>Dự án & kết quả</h1>
+      <p class="lead">Các dự án tiêu biểu trong 13 năm làm L&D tại doanh nghiệp, cùng các dự án tư vấn và chuyển giao cho đối tác bên ngoài.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Tại doanh nghiệp</p><h2>Dự án nội bộ tiêu biểu</h2></div></div>
+      <div class="grid g3">
+        {projects.map((p, i) => (
+          <article class="card proj">
+            <span class="tag">{p.tag}</span>
+            <p class="org">{p.org}</p>
+            <h3><span class="num">{String(i + 1).padStart(2, '0')}</span>{p.title}</h3>
+            <p>{p.desc}</p>
+            <ul>{p.results.map((r) => <li><Icon name="check" size={16} />{r}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Tư vấn & chuyển giao</p><h2>Dự án cho đối tác bên ngoài</h2></div></div>
+      {consulting.map((c) => (
+        <div class="consult"><b>{c.org}</b><p>{c.desc}</p></div>
+      ))}
+    </div>
+  </section>
+</Base>
