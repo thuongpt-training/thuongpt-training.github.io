@@ -94,7 +94,7 @@ export const projects = [
 
 export const consulting = [
   { org: 'Dolphin Technology', desc: 'Tư vấn cấu trúc tổ chức, quy trình vận hành, đào tạo nội bộ và lộ trình phát triển nhân sự cho công ty công nghệ 150 người.' },
-  { org: 'Haplast', desc: 'Tư vấn xây hệ thống đào tạo trọn khâu: khung năng lực, quy trình, số hóa tài liệu, đánh giá hiệu quả.' },
+  { org: 'Haplast', desc: 'Thiết kế đào tạo và triển khai dự án văn hóa nâng cao hiệu suất.' },
   { org: 'Minh Long', desc: 'Thiết kế và triển khai chương trình kỹ năng bán hàng B2B: đàm phán, thấu hiểu khách hàng tổ chức, quy trình bán hàng.' },
   { org: 'Napas, MB', desc: 'Chuyển giao chương trình đào tạo qua Five9, đo được hiệu quả đến cấp độ ROI.' },
 ];
