@@ -64,7 +64,7 @@ import { profile, stats, services, capabilities, projects } from '../data/conten
     </div>
   </section>
 
-  <section class="section alt">
+  <section class="section alt home-proj">
     <div class="wrap">
       <div class="head">
         <div>
@@ -74,7 +74,7 @@ import { profile, stats, services, capabilities, projects } from '../data/conten
         <a class="link" href="/du-an/">Xem tất cả dự án <Icon name="arrow" size={18} /></a>
       </div>
       <div class="grid g3">
-        {projects.slice(0, 3).map((p) => (
+        {projects.slice(0, 6).map((p) => (
           <article class="card proj">
             <span class="tag">{p.tag}</span>
             <p class="org">{p.org}</p>

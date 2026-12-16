@@ -170,3 +170,16 @@ p { margin: 0 0 1em; }
 @keyframes chay { to { transform: translateX(calc(-50% - 10px)); } }
 @media (prefers-reduced-motion: reduce) { .track { animation: none; } .marquee { overflow-x: auto; } }
 @media (max-width: 700px) { .track img { height: 170px; } }
+
+/* Trang chủ: 6 dự án gọn trong 1 màn hình */
+@media (min-width: 900px) {
+  .home-proj { padding: 36px 0; }
+  .home-proj .head { margin-bottom: 18px; }
+  .home-proj .grid { gap: 16px; }
+  .home-proj .card { padding: 16px 20px; }
+  .home-proj .proj .tag { margin-bottom: 8px; padding: 3px 9px; font-size: 12px; }
+  .home-proj .proj .org { font-size: 13px; margin-bottom: 2px; }
+  .home-proj .proj h3 { font-size: 17px; line-height: 1.3; margin: 0; }
+  .home-proj .proj ul { padding-top: 10px; margin-top: 10px; }
+  .home-proj .proj li { font-size: 13.5px; margin-bottom: 3px; line-height: 1.4; }
+}
