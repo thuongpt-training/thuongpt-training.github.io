@@ -55,7 +55,14 @@ export const certificate = {
     { label: 'Đơn vị cấp', value: 'Trung tâm Xúc tiến đầu tư và Hỗ trợ doanh nghiệp Hà Nội; Công ty CP Đào tạo và Phát triển Nhân tài (Talent Gene)' },
     { label: 'Thời gian', value: 'Tháng 10/2026' },
   ],
-  alt: 'Chứng nhận hoàn thành chương trình tư vấn viên hỗ trợ doanh nghiệp, lĩnh vực Quản trị nhân sự và Phát triển tổ chức, cấp cho Phạm Thị Thương, tháng 10/2026',
+  image: {
+    caption: 'Bản chứng nhận',
+    alt: 'Chứng nhận hoàn thành chương trình tư vấn viên hỗ trợ doanh nghiệp, lĩnh vực Quản trị nhân sự và Phát triển tổ chức, cấp cho Phạm Thị Thương, tháng 10/2026',
+  },
+  ceremony: {
+    caption: 'Nhận chứng nhận tại Lễ bế giảng chương trình đào tạo HANOI-TVV',
+    alt: 'Phạm Thị Thương cầm chứng nhận tại Lễ bế giảng chương trình đào tạo HANOI-TVV',
+  },
 };
 
 export const projects = [
