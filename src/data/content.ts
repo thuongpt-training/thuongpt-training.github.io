@@ -48,8 +48,8 @@ export const capabilities = [
 ];
 
 export const certificate = {
-  title: 'Tư vấn viên hỗ trợ doanh nghiệp',
-  program: 'Hoàn thành chương trình nâng cao năng lực cho đội ngũ tư vấn viên hỗ trợ doanh nghiệp trên địa bàn Thành phố Hà Nội năm 2026.',
+  title: 'Tư vấn hỗ trợ doanh nghiệp',
+  program: 'Hoàn thành chương trình nâng cao năng lực tư vấn hỗ trợ doanh nghiệp trên địa bàn Thành phố Hà Nội năm 2026.',
   facts: [
     { label: 'Lĩnh vực', value: 'Quản trị nhân sự và Phát triển tổ chức' },
     { label: 'Đơn vị cấp', value: 'Trung tâm Xúc tiến đầu tư và Hỗ trợ doanh nghiệp Hà Nội; Công ty CP Đào tạo và Phát triển Nhân tài (Talent Gene)' },
@@ -57,7 +57,7 @@ export const certificate = {
   ],
   image: {
     caption: 'Bản chứng nhận',
-    alt: 'Chứng nhận hoàn thành chương trình tư vấn viên hỗ trợ doanh nghiệp, lĩnh vực Quản trị nhân sự và Phát triển tổ chức, cấp cho Phạm Thị Thương, tháng 10/2026',
+    alt: 'Chứng nhận hoàn thành chương trình tư vấn hỗ trợ doanh nghiệp, lĩnh vực Quản trị nhân sự và Phát triển tổ chức, cấp cho Phạm Thị Thương, tháng 10/2026',
   },
   ceremony: {
     caption: 'Nhận chứng nhận tại Lễ bế giảng chương trình đào tạo HANOI-TVV',
