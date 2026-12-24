@@ -47,6 +47,17 @@ export const capabilities = [
   { area: 'Tư vấn nhân sự ngoài L&D', result: 'Tham gia xây dựng cơ chế lương 3P và đánh giá khung năng lực tại Five9; tư vấn cấu trúc tổ chức – quy trình vận hành cho Dolphin Technology (150 người).' },
 ];
 
+export const certificate = {
+  title: 'Tư vấn viên hỗ trợ doanh nghiệp',
+  program: 'Hoàn thành chương trình nâng cao năng lực cho đội ngũ tư vấn viên hỗ trợ doanh nghiệp trên địa bàn Thành phố Hà Nội năm 2026.',
+  facts: [
+    { label: 'Lĩnh vực', value: 'Quản trị nhân sự và Phát triển tổ chức' },
+    { label: 'Đơn vị cấp', value: 'Trung tâm Xúc tiến đầu tư và Hỗ trợ doanh nghiệp Hà Nội; Công ty CP Đào tạo và Phát triển Nhân tài (Talent Gene)' },
+    { label: 'Thời gian', value: 'Tháng 10/2026' },
+  ],
+  alt: 'Chứng nhận hoàn thành chương trình tư vấn viên hỗ trợ doanh nghiệp, lĩnh vực Quản trị nhân sự và Phát triển tổ chức, cấp cho Phạm Thị Thương, tháng 10/2026',
+};
+
 export const projects = [
   {
     tag: 'AI & chuyển đổi',

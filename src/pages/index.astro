@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Gallery from '../components/Gallery.astro';
 import portrait from '../assets/chan-dung.png';
-import { profile, stats, services, capabilities, projects } from '../data/content';
+import certImage from '../assets/chung-nhan-tu-van-vien.jpg';
+import { profile, stats, services, capabilities, certificate, projects } from '../data/content';
 ---
 <Base>
   <section class="hero">
@@ -58,9 +59,29 @@ import { profile, stats, services, capabilities, projects } from '../data/conten
           <p class="eyebrow">Năng lực & kết quả</p>
         </div>
       </div>
-      {capabilities.map((c) => (
-        <div class="cap"><h3>{c.area}</h3><p>{c.result}</p></div>
-      ))}
+      <div>
+        {capabilities.map((c) => (
+          <div class="cap"><h3>{c.area}</h3><p>{c.result}</p></div>
+        ))}
+      </div>
+      <article class="cert">
+        <button type="button" class="cert-img" data-cert-open aria-label="Xem ảnh chứng nhận cỡ lớn">
+          <Image src={certImage} alt={certificate.alt} widths={[400, 640, 960, 1430]} sizes="(max-width: 900px) calc(100vw - 72px), 520px" />
+        </button>
+        <div class="cert-body">
+          <p class="eyebrow">Chứng nhận</p>
+          <h3>{certificate.title}</h3>
+          <p>{certificate.program}</p>
+          <dl>
+            {certificate.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+          </dl>
+          <button type="button" class="btn btn-ghost btn-sm" data-cert-open>Xem ảnh lớn <Icon name="arrow" size={18} /></button>
+        </div>
+      </article>
+      <dialog class="cert-dialog" aria-label="Ảnh chứng nhận cỡ lớn">
+        <button type="button" class="cert-close" data-cert-close>Đóng</button>
+        <Image src={certImage} alt={certificate.alt} />
+      </dialog>
     </div>
   </section>
 
@@ -87,3 +108,12 @@ import { profile, stats, services, capabilities, projects } from '../data/conten
   </section>
   <Gallery />
 </Base>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.cert-dialog');
+  document.querySelectorAll('[data-cert-open]').forEach((b) => b.addEventListener('click', () => dialog?.showModal()));
+  // Bấm nút Đóng hoặc vùng tối bên ngoài ảnh để đóng (phím Esc có sẵn).
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as HTMLElement).closest('[data-cert-close]')) dialog.close();
+  });
+</script>
