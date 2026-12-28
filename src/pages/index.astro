@@ -5,8 +5,9 @@ import Icon from '../components/Icon.astro';
 import Gallery from '../components/Gallery.astro';
 import portrait from '../assets/chan-dung.png';
 import certImage from '../assets/chung-nhan-tu-van-vien.jpg';
+import posterImage from '../assets/khoa-leadership.jpg';
 import ceremonyImage from '../assets/le-be-giang.jpg';
-import { profile, stats, services, capabilities, certificate, projects } from '../data/content';
+import { profile, stats, services, capabilities, certificate, projects, program } from '../data/content';
 const certImages = [
   { src: certImage, ...certificate.image },
   { src: ceremonyImage, ...certificate.ceremony },
@@ -120,6 +121,28 @@ const certImages = [
         ))}
       </div>
     </div>
+  </section>
+  <section class="section">
+    <div class="wrap program">
+      <button type="button" class="cert-img" data-cert-open={certImages.length} aria-label="Xem poster cỡ lớn">
+        <Image src={posterImage} alt={program.posterAlt} widths={[400, 640, 960, posterImage.width]} sizes="(max-width: 900px) min(420px, calc(100vw - 56px)), 400px" />
+      </button>
+      <div>
+        <p class="eyebrow">Chương trình tiêu biểu</p>
+        <h2>{program.title}</h2>
+        <p class="lead">{program.subtitle}</p>
+        <dl class="facts">
+          {program.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+        </dl>
+        <h3>Lợi ích chương trình</h3>
+        <ul class="list-check">{program.benefits.map((b) => <li><Icon name="check" size={18} />{b}</li>)}</ul>
+        <a class="link" href="/dao-tao/">Xem các chủ đề đào tạo <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+    <dialog class="cert-dialog tall" aria-label={`Poster ${program.title}`}>
+      <button type="button" class="cert-close" data-cert-close>Đóng</button>
+      <Image src={posterImage} alt={program.posterAlt} />
+    </dialog>
   </section>
   <Gallery />
 </Base>

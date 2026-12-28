@@ -110,6 +110,25 @@ export const projects = [
   },
 ];
 
+// Chương trình đào tạo giới thiệu kèm poster ở trang chủ.
+export const program = {
+  title: 'Leadership',
+  subtitle: 'Vững thân tâm – dẫn dắt đội ngũ xuất sắc',
+  facts: [
+    { label: 'Đơn vị', value: 'DTG Academy' },
+    { label: 'Khai giảng', value: 'Tháng 9/2024' },
+    { label: 'Đối tượng', value: 'Leader, Leader TT, Phó Leader' },
+    { label: 'Vai trò', value: 'Giảng viên – Learning expert, Head of L&D' },
+  ],
+  benefits: [
+    'Xác định và gắn kết mục tiêu cá nhân với mục tiêu tổ chức',
+    'Có tâm thế vững vàng với nghề quản lý',
+    'Tự tạo động lực và thúc đẩy động lực cho đội nhóm',
+    'Tạo nền tảng vững chắc để xây dựng và dẫn dắt đội nhóm vượt trội',
+  ],
+  posterAlt: 'Poster khóa Leadership: Vững thân tâm – dẫn dắt đội ngũ xuất sắc, DTG Academy, khai giảng tháng 9/2024, Phạm Thương là một trong ba giảng viên',
+};
+
 export const consulting = [
   { org: 'Dolphin Technology', desc: 'Tư vấn cấu trúc tổ chức, quy trình vận hành, đào tạo nội bộ và lộ trình phát triển nhân sự cho công ty công nghệ 150 người.' },
   { org: 'Haplast', desc: 'Thiết kế đào tạo và triển khai dự án văn hóa nâng cao hiệu suất.' },
