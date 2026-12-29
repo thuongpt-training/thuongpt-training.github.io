@@ -7,7 +7,7 @@ import portrait from '../assets/chan-dung.png';
 import certImage from '../assets/chung-nhan-tu-van-vien.jpg';
 import posterImage from '../assets/khoa-leadership.jpg';
 import ceremonyImage from '../assets/le-be-giang.jpg';
-import { profile, stats, services, capabilities, certificate, projects, program } from '../data/content';
+import { profile, stats, services, capabilities, certificate, projects, program, leadEndpoint } from '../data/content';
 const certImages = [
   { src: certImage, ...certificate.image },
   { src: ceremonyImage, ...certificate.ceremony },
@@ -22,7 +22,7 @@ const certImages = [
         <p class="role">{profile.title}</p>
         <p class="lead">{profile.tagline} {profile.intro}</p>
         <div class="hero-actions">
-          <a class="btn" href={profile.linkedin} target="_blank" rel="noopener">Trao đổi bài toán của bạn <Icon name="arrow" size={18} /></a>
+          <a class="btn" href={profile.linkedin} target="_blank" rel="noopener" {...(leadEndpoint ? { 'data-lead-open': '' } : {})}>Trao đổi bài toán của bạn <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost" href="/du-an/">Xem dự án đã làm</a>
         </div>
       </div>
@@ -38,36 +38,35 @@ const certImages = [
     ))}
   </div>
 
-  <section class="section">
+  <section class="section" id="dich-vu">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="eyebrow">Dịch vụ</p>
-          <h2>Dịch vụ dành cho doanh nghiệp</h2>
-        </div>
+      <div class="head center">
+        <p class="eyebrow">Dịch vụ</p>
+        <h2>Dịch vụ dành cho doanh nghiệp</h2>
+        <p class="muted">Từ hệ thống, con người đến trải nghiệm trong tổ chức</p>
       </div>
       <div class="grid g3">
         {services.map((s) => (
-          <article class="card">
+          <a class="card svc" href={`/dich-vu/${s.slug}/`}>
             <div class="ic"><Icon name={s.icon} /></div>
             <h3>{s.title}</h3>
             <p>{s.desc}</p>
-          </article>
+            <span class="more">Xem chi tiết <Icon name="arrow" size={18} /></span>
+          </a>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="section dark">
+  <section class="section dark round">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="eyebrow">Năng lực & kết quả</p>
-        </div>
+      <div class="head center">
+        <p class="eyebrow">Năng lực & kết quả</p>
+        <h2>Năng lực đi cùng kết quả thực tế</h2>
       </div>
-      <div>
-        {capabilities.map((c) => (
-          <div class="cap"><h3>{c.area}</h3><p>{c.result}</p></div>
+      <div class="grid g3">
+        {capabilities.map((c, i) => (
+          <article class="card step"><span class="no">{String(i + 1).padStart(2, '0')}</span><h3>{c.area}</h3><p>{c.result}</p></article>
         ))}
       </div>
       <article class="cert">
@@ -101,13 +100,11 @@ const certImages = [
     </div>
   </section>
 
-  <section class="section alt home-proj">
+  <section class="section alt round home-proj">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <p class="eyebrow">Dự án tiêu biểu</p>
-          <h2>Một số dự án đã triển khai</h2>
-        </div>
+      <div class="head center">
+        <p class="eyebrow">Dự án tiêu biểu</p>
+        <h2>Một số dự án đã triển khai</h2>
         <a class="link" href="/du-an/">Xem tất cả dự án <Icon name="arrow" size={18} /></a>
       </div>
       <div class="grid g3">

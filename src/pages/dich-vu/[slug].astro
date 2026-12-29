@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Banner from '../../components/Banner.astro';
+import Icon from '../../components/Icon.astro';
+import { services, faqs, profile, leadEndpoint } from '../../data/content';
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+const { service } = Astro.props;
+---
+<Base title={service.title} description={service.desc} compactFooter>
+  <Banner crumbs={[{ label: 'Dịch vụ', href: '/#dich-vu' }, { label: service.tab }]} tag="Dịch vụ" title={service.title} desc={service.desc} />
+  <div class="sheet">
+    <div class="wrap">
+      <nav class="tabs" aria-label="Các dịch vụ">
+        {services.map((s) => <a href={`/dich-vu/${s.slug}/`} class:list={{ on: s.slug === service.slug }} aria-current={s.slug === service.slug ? 'page' : undefined}>{s.tab}</a>)}
+      </nav>
+      <div class="callout">
+        <h2>Kinh nghiệm thực tế</h2>
+        <ul class="list-check">{service.highlights.map((h) => <li><Icon name="check" size={18} />{h}</li>)}</ul>
+      </div>
+      <h2>Hạng mục triển khai</h2>
+      <div class="grid g2">
+        {service.items.map((it, i) => (
+          <article class="card step"><span class="no">{String(i + 1).padStart(2, '0')}</span><h3>{it.title}</h3><p>{it.desc}</p></article>
+        ))}
+      </div>
+      <h2 class="gap">Câu hỏi thường gặp</h2>
+      <div class="faq">
+        {faqs.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <div class="ask">
+        <span class="no">Trao đổi trực tiếp</span>
+        <h2>Bạn đang cần giải bài toán nào?</h2>
+        <p>{leadEndpoint ? 'Để lại thông tin và vài dòng về nhu cầu của doanh nghiệp bạn.' : 'Gửi vài dòng về doanh nghiệp và nhu cầu của bạn qua email hoặc LinkedIn.'}</p>
+        <div class="hero-actions">
+          <a class="btn" href={`mailto:${profile.email}?subject=${encodeURIComponent('Trao đổi về: ' + service.title)}`} {...(leadEndpoint ? { 'data-lead-open': service.title } : {})}>{leadEndpoint ? 'Để lại thông tin' : 'Gửi email trao đổi'} <Icon name="arrow" size={18} /></a>
+          <a class="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener">Kết nối LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

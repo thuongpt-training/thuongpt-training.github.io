@@ -22,20 +22,66 @@ export const stats = [
 
 export const services = [
   {
+    slug: 'tu-van-sme',
     icon: 'compass',
+    tab: 'Tư vấn SME',
     title: 'Tư vấn giải pháp cho doanh nghiệp SME',
     desc: 'Xây dựng quy trình, hệ thống, đào tạo và đo lường hiệu suất cho doanh nghiệp vừa và nhỏ.',
+    highlights: [
+      'Đã tư vấn cấu trúc tổ chức – quy trình vận hành cho công ty công nghệ 150 người (Dolphin Technology).',
+      'Tham gia xây dựng cơ chế lương 3P và đánh giá khung năng lực tại Five9.',
+      'Giải pháp cải tiến hiệu suất theo từng nhóm nhân sự, đã triển khai cho khối Kinh doanh Tima.',
+    ],
+    items: [
+      { title: 'Cấu trúc tổ chức & quy trình', desc: 'Tư vấn cấu trúc tổ chức và quy trình vận hành phù hợp quy mô doanh nghiệp.' },
+      { title: 'Khung năng lực', desc: 'Xây dựng và áp dụng khung năng lực làm nền cho đánh giá và phát triển nhân sự.' },
+      { title: 'Đào tạo nội bộ', desc: 'Thiết kế – vận hành hệ thống đào tạo cho doanh nghiệp vừa và nhỏ.' },
+      { title: 'Đo lường hiệu suất', desc: 'Đánh giá, phân nhóm hiệu suất và đề xuất gói giải pháp cải tiến theo từng nhóm.' },
+    ],
   },
   {
+    slug: 'leadership-dao-tao-noi-bo',
     icon: 'leader',
+    tab: 'Leadership & đào tạo nội bộ',
     title: 'Đào tạo – huấn luyện Leadership & hệ thống đào tạo nội bộ',
     desc: 'Huấn luyện kỹ năng lãnh đạo cho đội ngũ quản lý. Thiết kế hệ thống đào tạo nội bộ trực tiếp và trực tuyến.',
+    highlights: [
+      '4 khóa Leadership đã thiết kế và triển khai tại DTG.',
+      'Chiến lược L&D 3 năm tại Luvina đang vận hành.',
+      'Hệ thống đào tạo và nền tảng E-learning xây từ đầu tại Austdoor.',
+    ],
+    items: [
+      { title: 'Leadership cho đội ngũ quản lý', desc: '12 chuyên đề, từ lãnh đạo hiệu suất cao đến dẫn dắt sự thay đổi.' },
+      { title: 'Chương trình riêng cho cấp Giám đốc', desc: 'Thiết kế riêng cho Giám đốc – Phó Giám đốc Kinh doanh.' },
+      { title: 'Lộ trình phát triển quản lý', desc: 'Lộ trình Mid-manager – Leader – Agile gắn với khung năng lực.' },
+      { title: 'Giảng viên nội bộ (TTT)', desc: 'Đào tạo giảng viên nội bộ và thiết kế bài giảng, học trực tiếp hoặc E-learning.' },
+    ],
   },
   {
+    slug: 'trai-nghiem-nhan-su',
     icon: 'journey',
+    tab: 'Trải nghiệm nhân sự',
     title: 'Thiết kế hành trình trải nghiệm nhân sự',
     desc: 'Giúp nhân viên có trải nghiệm tốt trong tổ chức, từ ngày đầu vào làm đến khi gắn bó lâu dài.',
+    highlights: [
+      'Dẫn dắt thiết lập Sứ mệnh – Tầm nhìn – Giá trị cốt lõi tại DTG.',
+      '23 chương trình văn hóa doanh nghiệp tại Austdoor.',
+      'Hơn 30 khóa văn hóa doanh nghiệp tại Tima.',
+    ],
+    items: [
+      { title: 'Nền tảng văn hóa', desc: 'Thiết lập Sứ mệnh – Tầm nhìn – Giá trị cốt lõi; triển khai chương trình văn hóa doanh nghiệp.' },
+      { title: 'Lộ trình phát triển', desc: 'Lộ trình phát triển nhân sự gắn với khung năng lực của từng vị trí.' },
+      { title: 'Đội nhóm hiệu suất cao', desc: 'Xây dựng văn hóa đội nhóm hiệu suất cao theo từng phòng ban.' },
+      { title: 'Đồng hành cùng thay đổi', desc: 'Dẫn dắt nhân sự qua chuyển đổi văn hóa và ứng dụng AI trong công việc.' },
+    ],
   },
+];
+
+// Câu hỏi thường gặp, hiện ở cuối mỗi trang dịch vụ.
+export const faqs = [
+  { q: 'Bạn đã làm việc với những ngành nào?', a: 'Hơn 13 năm qua 6 doanh nghiệp thuộc 5 ngành: IT, Fintech, Sản xuất, E-commerce và F&B, cùng các dự án tư vấn cho đối tác bên ngoài.' },
+  { q: 'Chương trình học trực tiếp hay trực tuyến?', a: 'Có cả hai hình thức. Chương trình có thể đứng lớp trực tiếp, học trực tuyến hoặc đưa lên nền tảng E-learning của doanh nghiệp.' },
+  { q: 'Hiệu quả đào tạo được đo như thế nào?', a: 'Mục tiêu đào tạo được gắn với mục tiêu kinh doanh và đo bằng số liệu. Đã có 3 chương trình đo được đến cấp độ ROI.' },
 ];
 
 export const capabilities = [
@@ -170,3 +216,7 @@ export const education = [
 ];
 
 export const tools = ['Vận hành LMS', 'E-learning cấp độ 4–5', 'Camtasia', 'Canva', 'CapCut', 'Kahoot', 'Mentimeter', 'Slido', 'ChatGPT', 'Claude', 'Gemini', 'NotebookLM'];
+
+// Form khách hàng. Dán địa chỉ ứng dụng web Google Apps Script (kết thúc bằng /exec) vào đây.
+// Để trống thì website không hiện form, các nút liên hệ vẫn mở email và LinkedIn.
+export const leadEndpoint: string = import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '';

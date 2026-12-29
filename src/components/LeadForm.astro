@@ -1,0 +1,81 @@
+---
+import { services, profile, leadEndpoint } from '../data/content';
+---
+<dialog class="lead" id="lead" aria-labelledby="lead-title" data-endpoint={leadEndpoint}>
+  <button class="lead-x" type="button" data-lead-close aria-label="Đóng">×</button>
+  <form>
+    <h2 id="lead-title">Trao đổi về nhu cầu của bạn</h2>
+    <p class="muted">Bạn để lại thông tin, {profile.name} sẽ liên hệ lại.</p>
+    <div class="lead-grid">
+      <label>Họ và tên *<input name="name" required maxlength="100" autocomplete="name" /></label>
+      <label>Công ty<input name="company" maxlength="150" autocomplete="organization" /></label>
+      <label>Số điện thoại *<input name="phone" type="tel" inputmode="tel" required maxlength="20" pattern="[+]?[0-9 .\-]{9,19}" title="Nhập số điện thoại, ví dụ 0912 345 678" autocomplete="tel" /></label>
+      <label>Email *<input name="email" type="email" required maxlength="150" autocomplete="email" /></label>
+      <label class="full">Dịch vụ quan tâm
+        <select name="service">
+          {services.map((s) => <option value={s.title}>{s.title}</option>)}
+          <option value="Nhu cầu khác">Nhu cầu khác</option>
+        </select>
+      </label>
+      <label class="full">Nhu cầu của bạn<textarea name="need" rows="3" maxlength="2000" placeholder="Ví dụ: số lượng nhân sự, vấn đề đang gặp, thời gian mong muốn"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="full agree"><input name="consent" type="checkbox" required /><span>Tôi đồng ý để {profile.name} lưu và dùng thông tin này để liên hệ tư vấn. Muốn xem, sửa hoặc xóa thông tin, tôi có thể gửi email tới {profile.email}.</span></label>
+    </div>
+    <p class="lead-err" role="alert" hidden>Chưa gửi được. Bạn thử lại, hoặc gửi email tới <a href={`mailto:${profile.email}`}>{profile.email}</a>.</p>
+    <button class="btn" type="submit">Gửi thông tin</button>
+  </form>
+  <div class="lead-ok" tabindex="-1" hidden>
+    <h2>Đã nhận thông tin của bạn</h2>
+    <p class="muted">Cảm ơn bạn. {profile.name} sẽ liên hệ lại qua số điện thoại hoặc email bạn vừa để lại.</p>
+    <button class="btn" type="button" data-lead-close>Đóng</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('#lead')!;
+  const form = dialog.querySelector('form')!;
+  const ok = dialog.querySelector<HTMLElement>('.lead-ok')!;
+  const err = dialog.querySelector<HTMLElement>('.lead-err')!;
+  const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
+  const service = form.elements.namedItem('service') as HTMLSelectElement;
+
+  document.querySelectorAll<HTMLElement>('[data-lead-open]').forEach((el) =>
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (!ok.hidden) { form.reset(); form.hidden = false; ok.hidden = true; }
+      err.hidden = true;
+      if (el.dataset.leadOpen) service.value = el.dataset.leadOpen;
+      dialog.showModal();
+    }),
+  );
+  dialog.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-lead-close]')) dialog.close();
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.hidden = true;
+    send.disabled = true;
+    send.textContent = 'Đang gửi…';
+    try {
+      const data = { ...Object.fromEntries(new FormData(form)), page: location.pathname };
+      // text/plain để trình duyệt gửi thẳng, vì Apps Script không trả lời yêu cầu kiểm tra trước (preflight).
+      const res = await fetch(dialog.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data),
+        signal: AbortSignal.timeout(30000),
+      });
+      // Chỉ báo thành công khi Google Sheet xác nhận đã ghi.
+      if (!(await res.json()).ok) throw new Error('not saved');
+      form.hidden = true;
+      ok.hidden = false;
+      ok.focus();
+    } catch {
+      err.hidden = false;
+    } finally {
+      send.disabled = false;
+      send.textContent = 'Gửi thông tin';
+    }
+  });
+</script>

@@ -1,18 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
 import { projects, consulting } from '../data/content';
 ---
 <Base title="Dự án" description="Các dự án L&D, văn hóa, lãnh đạo, AI và tư vấn doanh nghiệp đã triển khai, kèm kết quả cụ thể.">
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Dự án</p>
-      <h1>Dự án & kết quả</h1>
-      <p class="lead">Các dự án tiêu biểu trong 13 năm làm L&D tại doanh nghiệp, cùng các dự án tư vấn và chuyển giao cho đối tác bên ngoài.</p>
-    </div>
-  </section>
+  <Banner crumbs={[{ label: 'Dự án' }]} tag="Dự án" title="Dự án & kết quả" desc="Các dự án tiêu biểu trong 13 năm làm L&D tại doanh nghiệp, cùng các dự án tư vấn và chuyển giao cho đối tác bên ngoài." />
 
-  <section class="section">
+  <section class="section sheet">
     <div class="wrap">
       <div class="head"><div><p class="eyebrow">Tại doanh nghiệp</p><h2>Dự án nội bộ tiêu biểu</h2></div></div>
       <div class="grid g3">

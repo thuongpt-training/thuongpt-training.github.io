@@ -1,18 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Banner from '../components/Banner.astro';
 import Icon from '../components/Icon.astro';
 import { topics, services } from '../data/content';
 ---
 <Base title="Đào tạo" description="Các chủ đề đào tạo trực tiếp đứng lớp: lãnh đạo & quản lý, năng lực tổ chức, kinh doanh & công nghệ.">
-  <section class="page-hero">
-    <div class="wrap">
-      <p class="eyebrow">Đào tạo</p>
-      <h1>Chủ đề trực tiếp đứng lớp</h1>
-      <p class="lead">Các chủ đề tôi trực tiếp giảng dạy cho doanh nghiệp, học trực tiếp hoặc trực tuyến.</p>
-    </div>
-  </section>
+  <Banner crumbs={[{ label: 'Đào tạo' }]} tag="Đào tạo" title="Chủ đề trực tiếp đứng lớp" desc="Các chủ đề tôi trực tiếp giảng dạy cho doanh nghiệp, học trực tiếp hoặc trực tuyến." />
 
-  <section class="section">
+  <section class="section sheet">
     <div class="wrap">
       <div class="grid g3">
         {topics.map((t) => (

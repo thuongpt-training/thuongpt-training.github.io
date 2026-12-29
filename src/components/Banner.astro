@@ -1,0 +1,15 @@
+---
+interface Props { crumbs: { label: string; href?: string }[]; tag: string; title: string; desc: string }
+const { crumbs, tag, title, desc } = Astro.props;
+---
+<section class="banner">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a>
+      {crumbs.map((c) => <><span aria-hidden="true">/</span>{c.href ? <a href={c.href}>{c.label}</a> : <b aria-current="page">{c.label}</b>}</>)}
+    </nav>
+    <span class="pill">{tag}</span>
+    <h1>{title}</h1>
+    <p>{desc}</p>
+  </div>
+</section>
