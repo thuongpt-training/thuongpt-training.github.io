@@ -219,4 +219,6 @@ export const tools = ['Vận hành LMS', 'E-learning cấp độ 4–5', 'Camtas
 
 // Form khách hàng. Dán địa chỉ ứng dụng web Google Apps Script (kết thúc bằng /exec) vào đây.
 // Để trống thì website không hiện form, các nút liên hệ vẫn mở email và LinkedIn.
-export const leadEndpoint: string = import.meta.env.PUBLIC_LEAD_ENDPOINT ?? '';
+export const leadEndpoint: string =
+  import.meta.env.PUBLIC_LEAD_ENDPOINT ??
+  'https://script.google.com/macros/s/AKfycbxT5pmQicQQyFOZDZlN6n_Fubd9wWroQTS7RqdqYlwQNoN0S-6RlKYj08nrjmeYzE8Y/exec';
