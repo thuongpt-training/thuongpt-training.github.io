@@ -1,11 +1,12 @@
 ---
 import { services, profile, leadEndpoint } from '../data/content';
 ---
-<dialog class="lead" id="lead" aria-labelledby="lead-title" data-endpoint={leadEndpoint}>
+<button class="lead-pill" type="button" data-lead-open hidden>Để lại nhu cầu của bạn</button>
+<dialog class="lead-box" id="lead" aria-labelledby="lead-title" data-endpoint={leadEndpoint}>
   <button class="lead-x" type="button" data-lead-close aria-label="Đóng">×</button>
   <form>
-    <h2 id="lead-title">Trao đổi về nhu cầu của bạn</h2>
-    <p class="muted">Bạn để lại thông tin, {profile.name} sẽ liên hệ lại.</p>
+    <h2 id="lead-title">Bạn đang cần hỗ trợ điều gì?</h2>
+    <p class="muted">Điền nhanh vài dòng, {profile.name} sẽ liên hệ lại.</p>
     <div class="lead-grid">
       <label>Họ và tên *<input name="name" required maxlength="100" autocomplete="name" /></label>
       <label>Công ty<input name="company" maxlength="150" autocomplete="organization" /></label>
@@ -17,7 +18,7 @@ import { services, profile, leadEndpoint } from '../data/content';
           <option value="Nhu cầu khác">Nhu cầu khác</option>
         </select>
       </label>
-      <label class="full">Nhu cầu của bạn<textarea name="need" rows="3" maxlength="2000" placeholder="Ví dụ: số lượng nhân sự, vấn đề đang gặp, thời gian mong muốn"></textarea></label>
+      <label class="full">Nhu cầu của bạn<textarea name="need" rows="2" maxlength="2000" placeholder="Ví dụ: đào tạo quản lý cho 20 người"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
       <label class="full agree"><input name="consent" type="checkbox" required /><span>Tôi đồng ý để {profile.name} lưu và dùng thông tin này để liên hệ tư vấn. Muốn xem, sửa hoặc xóa thông tin, tôi có thể gửi email tới {profile.email}.</span></label>
     </div>
@@ -39,18 +40,41 @@ import { services, profile, leadEndpoint } from '../data/content';
   const send = form.querySelector<HTMLButtonElement>('[type=submit]')!;
   const service = form.elements.namedItem('service') as HTMLSelectElement;
 
+  const pill = document.querySelector<HTMLButtonElement>('.lead-pill')!;
+  const wide = matchMedia('(min-width: 701px)');
+
   document.querySelectorAll<HTMLElement>('[data-lead-open]').forEach((el) =>
     el.addEventListener('click', (e) => {
       e.preventDefault();
       if (!ok.hidden) { form.reset(); form.hidden = false; ok.hidden = true; }
       err.hidden = true;
       if (el.dataset.leadOpen) service.value = el.dataset.leadOpen;
-      dialog.showModal();
+      if (!dialog.open) {
+        if (wide.matches) dialog.show();
+        else dialog.showModal();
+      }
+      pill.hidden = true;
+      (form.elements.namedItem('name') as HTMLInputElement).focus();
     }),
   );
   dialog.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('[data-lead-close]')) dialog.close();
   });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && dialog.contains(document.activeElement)) dialog.close();
+  });
+  // Đóng rồi thì thu về nút nhỏ, không tự bật lại trong lần xem này.
+  dialog.addEventListener('close', () => {
+    pill.hidden = false;
+    sessionStorage.setItem('lead-closed', '1');
+  });
+
+  // Máy tính: form tự nổi ở góc sau 4 giây. Điện thoại: dùng thanh nút cuối màn hình để không che nội dung.
+  if (sessionStorage.getItem('lead-closed')) pill.hidden = false;
+  else setTimeout(() => {
+    // Gán open thay vì show() để không cướp con trỏ của người đang đọc.
+    if (wide.matches && !dialog.open && !sessionStorage.getItem('lead-closed')) dialog.open = true;
+  }, 4000);
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();

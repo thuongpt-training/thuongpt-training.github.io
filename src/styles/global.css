@@ -274,29 +274,51 @@ p { margin: 0 0 1em; }
   .top nav a:not(.btn) { padding: 8px 9px; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 8px; scrollbar-width: none; }
   .tabs a { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .svc, .faq summary::after { transition: none; } }
+
+/* Form khách hàng */
+.lead-box { width: min(680px, 100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 30px; border: 0; border-top: 4px solid var(--accent); border-radius: var(--r); background: var(--paper); color: var(--ink); overflow-y: auto; }
+.lead-box::backdrop { background: rgba(8,14,28,.7); }
+.lead-box h2 { margin-right: 40px; font-size: 24px; }
+.lead-box p { margin: 0 0 18px; }
+.lead-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e1f0d7; color: var(--blue); font-size: 24px; line-height: 1; cursor: pointer; }
+.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
+.lead-box label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
+.lead-box .full { grid-column: 1 / -1; }
+.lead-box input:not([type=checkbox]), .lead-box select, .lead-box textarea { width: 100%; min-width: 0; padding: 11px 13px; border: 1px solid #8b9ab0; border-radius: 10px; background: #fff; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; }
+.lead-box :is(input, select, textarea, button):focus-visible { outline: 3px solid rgba(194,98,28,.45); outline-offset: 1px; }
+.lead-box .agree { grid-template-columns: 22px 1fr; align-items: start; font-size: 14px; font-weight: 400; color: var(--muted); }
+.lead-box .agree input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
+.lead-box .hp { position: absolute; left: -9999px; }
+.lead-box .lead-err { padding: 12px 14px; border-radius: 10px; background: #fdecea; color: #8c1d18; }
+.lead-box .btn { border: 0; cursor: pointer; font-family: inherit; }
+.lead-box .btn:disabled { opacity: .6; cursor: wait; }
+.lead-ok:focus { outline: none; }
+@media (max-width: 560px) { .lead-box { padding: 24px 18px; } .lead-grid { grid-template-columns: 1fr; } .lead-box [type=submit] { width: 100%; justify-content: center; } }
+
+/* Form nổi ở góc dưới bên phải (máy tính) */
+.lead-pill { position: fixed; right: 24px; bottom: 24px; z-index: 30; padding: 14px 22px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: 700 15.5px/1.2 Arial, Helvetica, sans-serif; box-shadow: 0 10px 28px rgba(18,40,76,.3); cursor: pointer; }
+.lead-pill:hover { filter: brightness(1.07); }
+.lead-pill:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+@media (min-width: 701px) {
+  .lead-box { position: fixed; inset: auto 24px 24px auto; z-index: 30; width: 410px; margin: 0; padding: 20px 22px; max-height: calc(100dvh - 110px); border: 1px solid var(--line); border-top: 4px solid var(--accent); box-shadow: 0 18px 50px rgba(18,40,76,.28); }
+  .lead-box[open] { animation: lead-in .3s ease; }
+  .lead-box h2 { font-size: 20px; margin-bottom: 4px; }
+  .lead-box p { margin-bottom: 12px; font-size: 14.5px; }
+  .lead-x { top: 10px; right: 10px; width: 36px; height: 36px; font-size: 21px; }
+  .lead-grid { gap: 10px 12px; margin-bottom: 14px; }
+  .lead-box label { gap: 4px; font-size: 13.5px; }
+  .lead-box input:not([type=checkbox]), .lead-box select, .lead-box textarea { padding: 8px 10px; font-size: 15px; }
+  .lead-box .agree { font-size: 12.5px; line-height: 1.45; }
+  .lead-box [type=submit] { width: 100%; justify-content: center; padding: 11px; }
+}
+@keyframes lead-in { from { opacity: 0; transform: translateY(24px); } }
+@media (max-width: 700px) { .lead-pill { display: none; } }
+@media (prefers-reduced-motion: reduce) { .lead-box[open] { animation: none; } }
+@media (max-width: 700px) {
   .quick { position: fixed; inset: auto 0 0; z-index: 20; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.95); border-top: 1px solid var(--line); }
   .quick .btn { flex: 1; justify-content: center; padding: 11px 10px; font-size: 14.5px; }
   .quick .btn-ghost { color: var(--blue); }
   .foot, .foot.slim { padding-bottom: 100px; }
 }
-@media (prefers-reduced-motion: reduce) { .svc, .faq summary::after { transition: none; } }
-
-/* Form khách hàng */
-.lead { width: min(680px, 100vw - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 30px; border: 0; border-top: 4px solid var(--accent); border-radius: var(--r); background: var(--paper); color: var(--ink); overflow-y: auto; }
-.lead::backdrop { background: rgba(8,14,28,.7); }
-.lead h2 { margin-right: 40px; font-size: 24px; }
-.lead p { margin: 0 0 18px; }
-.lead-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e1f0d7; color: var(--blue); font-size: 24px; line-height: 1; cursor: pointer; }
-.lead-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 20px; }
-.lead label { display: grid; gap: 6px; font-size: 15px; font-weight: 600; }
-.lead .full { grid-column: 1 / -1; }
-.lead input:not([type=checkbox]), .lead select, .lead textarea { width: 100%; min-width: 0; padding: 11px 13px; border: 1px solid #8b9ab0; border-radius: 10px; background: #fff; color: var(--ink); font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1.4; }
-.lead :is(input, select, textarea, button):focus-visible { outline: 3px solid rgba(194,98,28,.45); outline-offset: 1px; }
-.lead .agree { grid-template-columns: 22px 1fr; align-items: start; font-size: 14px; font-weight: 400; color: var(--muted); }
-.lead .agree input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); }
-.lead .hp { position: absolute; left: -9999px; }
-.lead .lead-err { padding: 12px 14px; border-radius: 10px; background: #fdecea; color: #8c1d18; }
-.lead .btn { border: 0; cursor: pointer; font-family: inherit; }
-.lead .btn:disabled { opacity: .6; cursor: wait; }
-.lead-ok:focus { outline: none; }
-@media (max-width: 560px) { .lead { padding: 24px 18px; } .lead-grid { grid-template-columns: 1fr; } .lead [type=submit] { width: 100%; justify-content: center; } }

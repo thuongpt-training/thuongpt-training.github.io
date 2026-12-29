@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 // Nhận thông tin khách từ website, ghi vào Google Sheet và báo qua email.
 // Cách cài: xem HUONG-DAN.md cùng thư mục.
 const NOTIFY_EMAIL = 'phamthuong.hr@gmail.com';
